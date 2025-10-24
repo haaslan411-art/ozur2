@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Özel 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeef8 0%, #fff5f7 50%, #ffe8f0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Sparkles Background */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 182, 193, 0.6);
+            border-radius: 50%;
+            animation: sparkle 3s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        /* Bouquet Container */
+        .bouquet {
+            position: relative;
+            width: 500px;
+            height: 550px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        /* Stems */
+        .stems {
+            position: absolute;
+            bottom: 0;
+            width: 200px;
+            height: 280px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 10px;
+            z-index: 1;
+        }
+
+        .stem {
+            width: 8px;
+            height: 0;
+            background: linear-gradient(to bottom, #4a7c59, #2d5a3d);
+            border-radius: 4px;
+            animation: growStem 2s ease-out forwards;
+            transform-origin: bottom;
+        }
+
+        .stem:nth-child(1) { animation-delay: 0s; }
+        .stem:nth-child(2) { animation-delay: 0.2s; }
+        .stem:nth-child(3) { animation-delay: 0.4s; }
+        .stem:nth-child(4) { animation-delay: 0.6s; }
+        .stem:nth-child(5) { animation-delay: 0.8s; }
+        .stem:nth-child(6) { animation-delay: 1s; }
+        .stem:nth-child(7) { animation-delay: 1.2s; }
+        .stem:nth-child(8) { animation-delay: 1.4s; }
+
+        @keyframes growStem {
+            to { height: 250px; }
+        }
+
+        /* Flowers */
+        .flowers {
+            position: absolute;
+            bottom: 200px;
+            width: 450px;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .flower {
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            opacity: 0;
+            animation: bloomFlower 1.5s ease-out forwards;
+        }
+
+        .flower:nth-child(1) { 
+            left: 50%;
+            top: 45%;
+            transform: translate(-50%, -50%);
+            animation-delay: 2s;
+            width: 100px;
+            height: 100px;
+        }
+        .flower:nth-child(2) { 
+            left: 15%;
+            top: 55%;
+            animation-delay: 2.3s;
+        }
+        .flower:nth-child(3) { 
+            right: 15%;
+            top: 55%;
+            animation-delay: 2.6s;
+        }
+        .flower:nth-child(4) { 
+            left: 25%;
+            top: 25%;
+            animation-delay: 2.9s;
+        }
+        .flower:nth-child(5) { 
+            right: 25%;
+            top: 25%;
+            animation-delay: 3.2s;
+        }
+        .flower:nth-child(6) { 
+            left: 35%;
+            top: 65%;
+            animation-delay: 3.5s;
+        }
+        .flower:nth-child(7) { 
+            right: 35%;
+            top: 65%;
+            animation-delay: 3.8s;
+        }
+        .flower:nth-child(8) { 
+            left: 10%;
+            top: 35%;
+            animation-delay: 4.1s;
+        }
+        .flower:nth-child(9) { 
+            right: 10%;
+            top: 35%;
+            animation-delay: 4.4s;
+        }
+        .flower:nth-child(10) { 
+            left: 50%;
+            top: 70%;
+            transform: translate(-50%, -50%);
+            animation-delay: 4.7s;
+        }
+
+        @keyframes bloomFlower {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(-180deg);
+            }
+            60% {
+                transform: scale(1.1) rotate(10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        /* Rose Petals */
+        .rose {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .petal {
+            position: absolute;
+            width: 38px;
+            height: 50px;
+            border-radius: 50% 50% 50% 0;
+            transform-origin: bottom left;
+        }
+
+        .petal:nth-child(1) {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(0deg);
+        }
+        .petal:nth-child(2) {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(72deg);
+        }
+        .petal:nth-child(3) {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(144deg);
+        }
+        .petal:nth-child(4) {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(216deg);
+        }
+        .petal:nth-child(5) {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(288deg);
+        }
+
+        .center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 26px;
+            height: 26px;
+            background: radial-gradient(circle, #ffd700, #ffed4e);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Rose Colors */
+        .rose-red .petal { background: linear-gradient(135deg, #ff1744, #d01040); }
+        .rose-pink .petal { background: linear-gradient(135deg, #ff4081, #f50057); }
+        .rose-peach .petal { background: linear-gradient(135deg, #ffab91, #ff6f00); }
+        .rose-lavender .petal { background: linear-gradient(135deg, #ce93d8, #ab47bc); }
+        .rose-gold .petal { background: linear-gradient(135deg, #ffd54f, #ffb300); }
+
+        /* Ribbon */
+        .ribbon {
+            position: absolute;
+            bottom: 80px;
+            width: 180px;
+            height: 60px;
+            z-index: 3;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .ribbon-center {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 35px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(255, 215, 0, 0.4);
+        }
+
+        .ribbon-tail {
+            position: absolute;
+            bottom: -25px;
+            width: 35px;
+            height: 45px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+        }
+
+        .ribbon-tail:nth-child(1) { left: 25px; }
+        .ribbon-tail:nth-child(2) { right: 25px; }
+
+        /* Letter */
+        .letter-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            animation: floatIn 1s ease-out 6s forwards;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            z-index: 10;
+        }
+
+        .letter-container:hover {
+            transform: translate(-50%, -50%) translateY(-5px);
+        }
+
+        @keyframes floatIn {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) translateY(-50px) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .envelope {
+            width: 200px;
+            height: 140px;
+            background: linear-gradient(135deg, #fff9e6, #fffbf0);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-top: 70px solid #d4af37;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+        }
+
+        .letter-container.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .letter-paper {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 170px;
+            height: 100px;
+            background: #fffef7;
+            border-radius: 4px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.6s ease;
+            overflow: hidden;
+            z-index: 11;
+        }
+
+        .letter-container.open .letter-paper {
+            top: -180px;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 320px;
+            width: 300px;
+            padding: 30px;
+        }
+
+        .letter-text {
+            font-size: 12px;
+            color: #333;
+            line-height: 1.6;
+            opacity: 0;
+            transition: opacity 0.3s ease 0.3s;
+        }
+
+        .letter-container.open .letter-text {
+            opacity: 1;
+            font-size: 14px;
+        }
+
+        .letter-title {
+            font-size: 20px;
+            color: #d4af37;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .letter-signature {
+            margin-top: 20px;
+            text-align: right;
+            font-style: italic;
+            color: #666;
+        }
+
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            animation: floatHeart 4s infinite;
+        }
+
+        @keyframes floatHeart {
+            0%, 100% { 
+                transform: translateY(0) scale(1);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { 
+                transform: translateY(-100vh) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        .click-hint {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            color: #d4af37;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 7s forwards, pulse 2s ease-in-out 8s infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sparkles -->
+    <script>
+        for (let i = 0; i < 30; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 3 + 's';
+            document.body.appendChild(sparkle);
+        }
+    </script>
+
+    <div class="container">
+        <!-- Bouquet -->
+        <div class="bouquet">
+            <!-- Stems -->
+            <div class="stems">
+                <div class="stem"></div>
+                <div class="stem"></div>
+                <div class="stem"></div>
+                <div class="stem"></div>
+                <div class="stem"></div>
+                <div class="stem"></div>
+                <div class="stem"></div>
+                <div class="stem"></div>
+            </div>
+
+            <!-- Flowers -->
+            <div class="flowers">
+                <div class="flower">
+                    <div class="rose rose-red">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                <div class="flower">
+                    <div class="rose rose-pink">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                <div class="flower">
+                    <div class="rose rose-peach">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                <div class="flower">
+                    <div class="rose rose-lavender">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                <div class="flower">
+                    <div class="rose rose-gold">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                <div class="flower">
+                    <div class="rose rose-red">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                <div class="flower">
+                    <div class="rose rose-pink">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                <div class="flower">
+                    <div class="rose rose-peach">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                <div class="flower">
+                    <div class="rose rose-lavender">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                <div class="flower">
+                    <div class="rose rose-gold">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ribbon -->
+            <div class="ribbon">
+                <div class="ribbon-center"></div>
+                <div class="ribbon-tail"></div>
+                <div class="ribbon-tail"></div>
+            </div>
+        </div>
+
+        <!-- Letter -->
+        <div class="letter-container" id="letter">
+            <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="letter-paper">
+                    <div class="letter-text">
+                        <div class="letter-title">Canım Sevgilim,</div>
+                        <p>Sana verdiğim acılar için çok üzgünüm. Bazen kelimeler yetersiz kalıyor, ama bilmeni istiyorum ki sen benim için çok değerlisin.</p>
+                        <p>Hatalarımdan ders aldım ve seni bir daha asla üzmek istemiyorum. Her gün seninle daha iyi bir insan olmaya çalışıyorum.</p>
+                        <p>Bu çiçekler, sana olan sevgimin ve pişmanlığımın küçük bir ifadesi. Umarım beni affedersin.</p>
+                        <div class="letter-signature">Seni çok seviyorum ❤️</div>
+                    </div>
+                </div>
+            </div>
+            <div class="click-hint">✨ Mektuba tıkla ✨</div>
+        </div>
+    </div>
+
+    <script>
+        // Letter click interaction
+        const letter = document.getElementById('letter');
+        letter.addEventListener('click', function() {
+            this.classList.toggle('open');
+        });
+
+        // Floating hearts
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 5000);
+        }, 2000);
+    </script>
+</body>
+</html>
